@@ -1,0 +1,517 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Electromagnetic Field Theory | Interactive Learning Platform</title>
+
+    <!-- PWA Meta Tags -->
+    <meta name="description"
+        content="Interactive learning platform for electromagnetic field theory with advanced simulation tools">
+    <meta name="theme-color" content="#00d4ff">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="EMF Theory">
+
+    <!-- PWA Manifest -->
+    <link rel="manifest" href="/manifest.json">
+
+    <!-- Icons -->
+    <link rel="icon" type="image/png" sizes="32x32" href="/icons/icon-72x72.png">
+    <link rel="apple-touch-icon" href="/icons/icon-192x192.png">
+
+    <!-- Stylesheets -->
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="container">
+            <div class="logo">
+                <i class="fas fa-atom"></i>
+                <span>EMF Theory</span>
+            </div>
+            <ul class="nav-links">
+                <li><a href="#home" class="active">Home</a></li>
+                <li><a href="#fundamentals">Fundamentals</a></li>
+                <li><a href="#maxwells">Maxwell's Equations</a></li>
+                <li><a href="#applications">Applications</a></li>
+                <li><a href="#simulator">Simulator</a></li>
+                <li><a href="#resources">Resources</a></li>
+            </ul>
+            <div class="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="particles-container" id="particles"></div>
+        <div class="hero-content">
+            <h1 class="glitch" data-text="Electromagnetic Field Theory">Electromagnetic Field Theory</h1>
+            <p class="tagline">Explore the invisible forces that power our world</p>
+            <div class="cta-buttons">
+                <button class="btn btn-primary" onclick="scrollToSection('fundamentals')">
+                    <i class="fas fa-rocket"></i> Start Learning
+                </button>
+                <button class="btn btn-secondary" onclick="scrollToSection('simulator')">
+                    <i class="fas fa-flask"></i> Try Simulator
+                </button>
+            </div>
+        </div>
+        <div class="scroll-indicator">
+            <i class="fas fa-chevron-down"></i>
+        </div>
+    </section>
+
+    <!-- Fundamentals Section -->
+    <section id="fundamentals" class="section">
+        <div class="container">
+            <h2 class="section-title">Fundamental Concepts</h2>
+            <div class="cards-grid">
+                <div class="card" data-tilt>
+                    <div class="card-icon">
+                        <i class="fas fa-bolt"></i>
+                    </div>
+                    <h3>Electric Fields</h3>
+                    <p>Electric fields are created by electric charges and describe the force per unit charge at any
+                        point in space.</p>
+                    <div class="formula">E = F/q</div>
+                    <button class="card-btn" onclick="openModal('electric')">Learn More</button>
+                </div>
+
+                <div class="card" data-tilt>
+                    <div class="card-icon">
+                        <i class="fas fa-magnet"></i>
+                    </div>
+                    <h3>Magnetic Fields</h3>
+                    <p>Magnetic fields arise from moving charges and exert forces on other moving charges and magnetic
+                        materials.</p>
+                    <div class="formula">B = μ₀I/2πr</div>
+                    <button class="card-btn" onclick="openModal('magnetic')">Learn More</button>
+                </div>
+
+                <div class="card" data-tilt>
+                    <div class="card-icon">
+                        <i class="fas fa-wave-square"></i>
+                    </div>
+                    <h3>Electromagnetic Waves</h3>
+                    <p>EM waves are oscillating electric and magnetic fields that propagate through space at the speed
+                        of light.</p>
+                    <div class="formula">c = fλ</div>
+                    <button class="card-btn" onclick="openModal('waves')">Learn More</button>
+                </div>
+
+                <div class="card" data-tilt>
+                    <div class="card-icon">
+                        <i class="fas fa-arrows-alt"></i>
+                    </div>
+                    <h3>Field Interactions</h3>
+                    <p>Electric and magnetic fields can interact with each other and with charged particles in complex
+                        ways.</p>
+                    <div class="formula">F = q(E + v×B)</div>
+                    <button class="card-btn" onclick="openModal('interactions')">Learn More</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Maxwell's Equations Section -->
+    <section id="maxwells" class="section dark-section">
+        <div class="container">
+            <h2 class="section-title">Maxwell's Equations</h2>
+            <p class="section-subtitle">The four fundamental equations that govern all electromagnetic phenomena</p>
+
+            <div class="maxwells-container">
+                <div class="maxwell-card">
+                    <div class="equation-number">1</div>
+                    <h3>Gauss's Law</h3>
+                    <div class="equation-display">∇·E = ρ/ε₀</div>
+                    <p>The electric flux through a closed surface is proportional to the enclosed electric charge.</p>
+                    <div class="visualization" id="gauss-viz"></div>
+                </div>
+
+                <div class="maxwell-card">
+                    <div class="equation-number">2</div>
+                    <h3>Gauss's Law for Magnetism</h3>
+                    <div class="equation-display">∇·B = 0</div>
+                    <p>There are no magnetic monopoles; magnetic field lines always form closed loops.</p>
+                    <div class="visualization" id="magnetic-viz"></div>
+                </div>
+
+                <div class="maxwell-card">
+                    <div class="equation-number">3</div>
+                    <h3>Faraday's Law</h3>
+                    <div class="equation-display">∇×E = -∂B/∂t</div>
+                    <p>A changing magnetic field induces an electric field (electromagnetic induction).</p>
+                    <div class="visualization" id="faraday-viz"></div>
+                </div>
+
+                <div class="maxwell-card">
+                    <div class="equation-number">4</div>
+                    <h3>Ampère-Maxwell Law</h3>
+                    <div class="equation-display">∇×B = μ₀J + μ₀ε₀∂E/∂t</div>
+                    <p>Magnetic fields are generated by electric currents and changing electric fields.</p>
+                    <div class="visualization" id="ampere-viz"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Applications Section -->
+    <section id="applications" class="section">
+        <div class="container">
+            <h2 class="section-title">Real-World Applications</h2>
+            <div class="timeline">
+                <div class="timeline-item">
+                    <div class="timeline-icon"><i class="fas fa-broadcast-tower"></i></div>
+                    <div class="timeline-content">
+                        <h3>Wireless Communication</h3>
+                        <p>Radio waves, WiFi, and cellular networks all rely on electromagnetic wave propagation.</p>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-icon"><i class="fas fa-lightbulb"></i></div>
+                    <div class="timeline-content">
+                        <h3>Electric Power Generation</h3>
+                        <p>Generators use electromagnetic induction to convert mechanical energy into electrical energy.
+                        </p>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-icon"><i class="fas fa-x-ray"></i></div>
+                    <div class="timeline-content">
+                        <h3>Medical Imaging</h3>
+                        <p>MRI scanners use powerful magnetic fields to create detailed images of the human body.</p>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-icon"><i class="fas fa-satellite"></i></div>
+                    <div class="timeline-content">
+                        <h3>Satellite Technology</h3>
+                        <p>Satellites communicate using electromagnetic waves across vast distances in space.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Interactive Simulator Section -->
+    <section id="simulator" class="section dark-section">
+        <div class="container">
+            <h2 class="section-title">Interactive Field Simulator</h2>
+            <p class="section-subtitle">Learn by experimenting with real electromagnetic fields</p>
+
+            <!-- Preset Scenarios -->
+            <div class="preset-scenarios">
+                <h3>Quick Start Scenarios:</h3>
+                <div class="preset-buttons">
+                    <button class="preset-btn" onclick="loadPreset('dipole')">
+                        <i class="fas fa-magnet"></i> Electric Dipole
+                    </button>
+                    <button class="preset-btn" onclick="loadPreset('parallel')">
+                        <i class="fas fa-equals"></i> Parallel Plates
+                    </button>
+                    <button class="preset-btn" onclick="loadPreset('ring')">
+                        <i class="fas fa-circle"></i> Charge Ring
+                    </button>
+                    <button class="preset-btn" onclick="loadPreset('multiple')">
+                        <i class="fas fa-th"></i> Multiple Charges
+                    </button>
+                    <button class="preset-btn" onclick="loadPreset('conductor')">
+                        <i class="fas fa-shield-alt"></i> Conductor
+                    </button>
+                </div>
+            </div>
+
+            <div class="simulator-container">
+                <div class="simulator-controls">
+                    <h3><i class="fas fa-sliders-h"></i> Control Panel</h3>
+
+                    <div class="control-group">
+                        <label><i class="fas fa-layer-group"></i> Visualization Mode</label>
+                        <select id="fieldType" onchange="updateSimulation()">
+                            <option value="electric">Electric Field Lines</option>
+                            <option value="vectors">Field Vectors</option>
+                            <option value="potential">Electric Potential</option>
+                            <option value="density">Field Density Map</option>
+                            <option value="3d">3D Visualization</option>
+                        </select>
+                    </div>
+
+                    <div class="control-group">
+                        <label><i class="fas fa-bolt"></i> Charge to Add: <span id="chargeValue">+5</span></label>
+                        <input type="range" id="charge" min="-10" max="10" value="5" step="1"
+                            oninput="updateChargeValue()">
+                        <div class="charge-indicators">
+                            <span class="negative-indicator">Negative</span>
+                            <span class="positive-indicator">Positive</span>
+                        </div>
+                    </div>
+
+                    <div class="control-group">
+                        <label><i class="fas fa-stream"></i> Field Lines: <span id="linesValue">16</span></label>
+                        <input type="range" id="numLines" min="4" max="32" value="16" oninput="updateSimulation()">
+                    </div>
+
+                    <div class="control-group">
+                        <label><i class="fas fa-tachometer-alt"></i> Animation Speed: <span
+                                id="speedValue">50</span>%</label>
+                        <input type="range" id="speed" min="0" max="100" value="50" oninput="updateSimulation()">
+                    </div>
+
+                    <div class="control-group">
+                        <label><i class="fas fa-ruler"></i> Field Strength Scale: <span
+                                id="scaleValue">1.0x</span></label>
+                        <input type="range" id="fieldScale" min="0.5" max="3" value="1" step="0.1"
+                            oninput="updateSimulation()">
+                    </div>
+
+                    <div class="control-group toggle-group">
+                        <label>
+                            <input type="checkbox" id="showVectors" onchange="updateSimulation()">
+                            <span><i class="fas fa-arrows-alt"></i> Show Vectors</span>
+                        </label>
+                    </div>
+
+                    <div class="control-group toggle-group">
+                        <label>
+                            <input type="checkbox" id="showGrid" checked onchange="updateSimulation()">
+                            <span><i class="fas fa-border-all"></i> Show Grid</span>
+                        </label>
+                    </div>
+
+                    <div class="control-group toggle-group">
+                        <label>
+                            <input type="checkbox" id="showEquipotential" onchange="updateSimulation()">
+                            <span><i class="fas fa-layer-group"></i> Equipotential Lines</span>
+                        </label>
+                    </div>
+
+                    <div class="control-group toggle-group">
+                        <label>
+                            <input type="checkbox" id="showTestCharge" onchange="updateSimulation()">
+                            <span><i class="fas fa-bullseye"></i> Test Charge</span>
+                        </label>
+                    </div>
+
+                    <div class="control-group toggle-group">
+                        <label>
+                            <input type="checkbox" id="animate" checked onchange="toggleAnimation()">
+                            <span><i class="fas fa-play"></i> Animate</span>
+                        </label>
+                    </div>
+
+                    <div class="button-group">
+                        <button class="btn btn-primary" onclick="resetSimulation()">
+                            <i class="fas fa-redo"></i> Reset
+                        </button>
+                        <button class="btn btn-secondary" onclick="clearCharges()">
+                            <i class="fas fa-trash"></i> Clear All
+                        </button>
+                    </div>
+
+                    <!-- Info Panel -->
+                    <div class="info-panel">
+                        <h4><i class="fas fa-info-circle"></i> Quick Guide</h4>
+                        <ul>
+                            <li><strong>Left Click:</strong> Add positive charge</li>
+                            <li><strong>Right Click:</strong> Add negative charge</li>
+                            <li><strong>Drag:</strong> Move charges</li>
+                            <li><strong>Double Click:</strong> Remove charge</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="simulator-canvas-container">
+                    <canvas id="fieldCanvas" width="900" height="700"></canvas>
+                    <div class="canvas-overlay">
+                        <div class="stats-display" id="statsDisplay">
+                            <div class="stat-item">
+                                <i class="fas fa-bolt"></i>
+                                <span>Charges: <strong id="chargeCount">2</strong></span>
+                            </div>
+                            <div class="stat-item">
+                                <i class="fas fa-wave-square"></i>
+                                <span>Total Field: <strong id="fieldStrength">0 N/C</strong></span>
+                            </div>
+                            <div class="stat-item">
+                                <i class="fas fa-battery-half"></i>
+                                <span>Potential: <strong id="potential">0 V</strong></span>
+                            </div>
+                        </div>
+                        <div class="tooltip" id="fieldTooltip"></div>
+                    </div>
+                    <div class="canvas-info">
+                        <p><i class="fas fa-mouse-pointer"></i> <strong>Interact with the canvas:</strong> Click to add
+                            charges, drag to move them, double-click to remove</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Educational Cards Below Simulator -->
+            <div class="edu-cards">
+                <div class="edu-card">
+                    <div class="edu-icon"><i class="fas fa-lightbulb"></i></div>
+                    <h4>Understanding Field Lines</h4>
+                    <p>Field lines show the direction a positive test charge would move. Lines are denser where the
+                        field is stronger. They always point away from positive charges and toward negative charges.</p>
+                </div>
+                <div class="edu-card">
+                    <div class="edu-icon"><i class="fas fa-graduation-cap"></i></div>
+                    <h4>Electric Potential</h4>
+                    <p>Potential (voltage) represents the energy per unit charge at a point. Charges naturally move from
+                        high to low potential, like water flowing downhill.</p>
+                </div>
+                <div class="edu-card">
+                    <div class="edu-icon"><i class="fas fa-chart-line"></i></div>
+                    <h4>Field Strength</h4>
+                    <p>The electric field strength (E) is measured in N/C (Newtons per Coulomb). It follows an inverse
+                        square law: doubling the distance reduces field strength by 4x.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Resources Section -->
+    <section id="resources" class="section">
+        <div class="container">
+            <h2 class="section-title">Learning Resources</h2>
+            <div class="resources-grid">
+                <div class="resource-card">
+                    <i class="fas fa-book"></i>
+                    <h3>Textbooks</h3>
+                    <ul>
+                        <li>Griffiths - Introduction to Electrodynamics</li>
+                        <li>Jackson - Classical Electrodynamics</li>
+                        <li>Purcell - Electricity and Magnetism</li>
+                    </ul>
+                </div>
+                <div class="resource-card">
+                    <i class="fas fa-video"></i>
+                    <h3>Video Lectures</h3>
+                    <ul>
+                        <li>MIT OpenCourseWare - Physics II</li>
+                        <li>Khan Academy - Electromagnetism</li>
+                        <li>Walter Lewin's Lectures</li>
+                    </ul>
+                </div>
+                <div class="resource-card">
+                    <i class="fas fa-calculator"></i>
+                    <h3>Problem Sets</h3>
+                    <ul>
+                        <li>Practice Problems Collection</li>
+                        <li>Solved Examples Database</li>
+                        <li>Interactive Quizzes</li>
+                    </ul>
+                </div>
+                <div class="resource-card">
+                    <i class="fas fa-code"></i>
+                    <h3>Simulations</h3>
+                    <ul>
+                        <li>PhET Interactive Simulations</li>
+                        <li>COMSOL Multiphysics</li>
+                        <li>Python EM Libraries</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3><i class="fas fa-atom"></i> EMF Theory</h3>
+                    <p>Your comprehensive resource for learning electromagnetic field theory.</p>
+                </div>
+                <div class="footer-section">
+                    <h3>Quick Links</h3>
+                    <ul>
+                        <li><a href="#fundamentals">Fundamentals</a></li>
+                        <li><a href="#maxwells">Maxwell's Equations</a></li>
+                        <li><a href="#simulator">Simulator</a></li>
+                        <li><a href="#resources">Resources</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>Connect</h3>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-github"></i></a>
+                        <a href="#"><i class="fab fa-linkedin"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 EMF Theory. All rights reserved. | Designed for educational purposes</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Modal -->
+    <div id="modal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal()">&times;</span>
+            <div id="modalBody"></div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+
+    <!-- PWA Installation Script -->
+    <script>
+        // Register Service Worker
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', () => {
+                navigator.serviceWorker.register('/service-worker.js')
+                    .then((registration) => {
+                        console.log('Service Worker registered:', registration.scope);
+                    })
+                    .catch((error) => {
+                        console.log('Service Worker registration failed:', error);
+                    });
+            });
+        }
+
+        // PWA Install Prompt
+        let deferredPrompt;
+        const installButton = document.createElement('button');
+        installButton.className = 'install-button';
+        installButton.innerHTML = '<i class="fas fa-download"></i> Install App';
+        installButton.style.display = 'none';
+
+        window.addEventListener('beforeinstallprompt', (e) => {
+            e.preventDefault();
+            deferredPrompt = e;
+            installButton.style.display = 'flex';
+            document.body.appendChild(installButton);
+
+            installButton.addEventListener('click', async () => {
+                if (deferredPrompt) {
+                    deferredPrompt.prompt();
+                    const { outcome } = await deferredPrompt.userChoice;
+                    console.log(`User response: ${outcome}`);
+                    deferredPrompt = null;
+                    installButton.style.display = 'none';
+                }
+            });
+        });
+
+        // App installed
+        window.addEventListener('appinstalled', () => {
+            console.log('PWA was installed');
+            installButton.style.display = 'none';
+        });
+    </script>
+</body>
+
+</html>

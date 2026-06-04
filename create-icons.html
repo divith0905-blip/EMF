@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Icon Generator</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            margin: 0;
+            padding: 20px;
+        }
+
+        .container {
+            background: white;
+            padding: 2rem;
+            border-radius: 20px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+            text-align: center;
+        }
+
+        h1 {
+            color: #333;
+            margin-bottom: 1rem;
+        }
+
+        p {
+            color: #666;
+            margin-bottom: 2rem;
+        }
+
+        button {
+            background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+            color: white;
+            border: none;
+            padding: 1rem 2rem;
+            border-radius: 25px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: transform 0.3s ease;
+        }
+
+        button:hover {
+            transform: translateY(-3px);
+        }
+
+        #output {
+            margin-top: 2rem;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            justify-content: center;
+        }
+
+        .icon-preview {
+            text-align: center;
+        }
+
+        .icon-preview canvas {
+            border: 1px solid #ddd;
+            border-radius: 10px;
+            margin-bottom: 0.5rem;
+        }
+
+        .icon-preview span {
+            display: block;
+            font-size: 0.9rem;
+            color: #666;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <h1>📱 PWA Icon Generator</h1>
+        <p>Click the button to generate all required PWA icons</p>
+        <button onclick="generateIcons()">Generate Icons</button>
+        <div id="output"></div>
+    </div>
+
+    <script>
+        function generateIcons() {
+            const sizes = [72, 96, 128, 144, 152, 192, 384, 512];
+            const output = document.getElementById('output');
+            output.innerHTML = '';
+
+            sizes.forEach(size => {
+                const canvas = document.createElement('canvas');
+                canvas.width = size;
+                canvas.height = size;
+                const ctx = canvas.getContext('2d');
+
+                // Create gradient background
+                const gradient = ctx.createLinearGradient(0, 0, size, size);
+                gradient.addColorStop(0, '#667eea');
+                gradient.addColorStop(1, '#764ba2');
+                ctx.fillStyle = gradient;
+                ctx.fillRect(0, 0, size, size);
+
+                // Draw atom symbol
+                ctx.strokeStyle = '#fff';
+                ctx.lineWidth = size / 30;
+
+                // Center circle
+                ctx.beginPath();
+                ctx.arc(size / 2, size / 2, size / 8, 0, Math.PI * 2);
+                ctx.fillStyle = '#00d4ff';
+                ctx.fill();
+                ctx.stroke();
+
+                // Orbits
+                for (let i = 0; i < 3; i++) {
+                    ctx.save();
+                    ctx.translate(size / 2, size / 2);
+                    ctx.rotate((i * Math.PI) / 3);
+                    ctx.beginPath();
+                    ctx.ellipse(0, 0, size / 3, size / 6, 0, 0, Math.PI * 2);
+                    ctx.stroke();
+                    ctx.restore();
+                }
+
+                // Create preview
+                const preview = document.createElement('div');
+                preview.className = 'icon-preview';
+                preview.appendChild(canvas);
+
+                const label = document.createElement('span');
+                label.textContent = `${size}x${size}`;
+                preview.appendChild(label);
+
+                // Add download link
+                const link = document.createElement('a');
+                link.href = canvas.toDataURL();
+                link.download = `icon-${size}x${size}.png`;
+                link.textContent = 'Download';
+                link.style.display = 'block';
+                link.style.marginTop = '0.5rem';
+                link.style.color = '#4facfe';
+                link.style.textDecoration = 'none';
+                link.style.fontWeight = 'bold';
+                preview.appendChild(link);
+
+                output.appendChild(preview);
+            });
+        }
+    </script>
+</body>
+
+</html>
